@@ -1,0 +1,60 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.log
+*.tmp
+*.bak
+
+# Virtualenv / venv
+.venv/
+env/
+venv/
+ENV/
+*.env
+*.env.*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- yt-dlp артефакты ---
+*.webm
+*.mp4
+*.mkv
+*.mp3
+*.m4a
+*.wav
+*.srt
+*.vtt
+*.part
+*.ytdl
+*.description
+*.info.json
+
+# --- временные ---
+_temp/
+_tmp/
+temp_processing/
+video_cache/
+hls_output/
+logs/
+_test_chapters/
+_output/
+cache/
+cookies.txt
+
+# --- Python packaging ---
+build/
+dist/
+*.egg-info/
+MANIFEST
+
+# --- JetBrains / VS Code ---
+*.iml
+*.sublime-project
+*.sublime-workspace
