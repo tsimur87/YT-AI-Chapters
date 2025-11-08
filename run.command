@@ -1,23 +1,27 @@
 #!/bin/bash
-echo "Активация venv..."
-source "$(dirname "$0")/.venv/bin/activate"
+set -e
 
-# <<< ДОБАВЬ ЭТО >>>
-export PYTHONPATH="$(dirname "$0")":$PYTHONPATH
-# загружаем .env в окружение текущего процесса (одним махом)
-if [ -f "$(dirname "$0")/.env" ]; then
-  set -a
-  source "$(dirname "$0")/.env"
-  set +a
+cd "$(dirname "$0")"
+
+echo "Активация .venv..."
+if [ ! -d ".venv" ]; then
+  echo "Создаю .venv..."
+  python3 -m venv .venv
 fi
-echo "Запуск Python-скрипта..."
 
-# 2. Запускаем ваш Python-скрипт
-#    ОБЯЗАТЕЛЬНО ЗАМЕНИТЕ 'your_script.py' НА ИМЯ ВАШЕГО ФАЙЛА
-python yt.py
+# Всегда через source
+# shellcheck disable=SC1091
+source ".venv/bin/activate"
 
+# Устанавливаем зафиксированные версии, если нужно
+if [ -f requirements.txt ]; then
+  echo "Установка зависимостей из requirements.txt..."
+  python -m pip install --upgrade pip >/dev/null
+  pip install -r requirements.txt
+fi
 
-# 3. (Опционально) Это не даст терминалу закрыться сразу
+echo "Запуск yt.py..."
+python3 yt.py
 echo "---------------------------------"
 echo "Скрипт завершен. Нажмите Enter, чтобы закрыть окно."
 read
